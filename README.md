@@ -1,5 +1,7 @@
 # Participation and maximal RAT-degree in single-winner voting
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25707183)
+
 **Independent AI-assisted preprint · 2026-12-28** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 A consent rule satisfies participation and attains RAT-degree n-1 with at least three candidates and two voters. It is Pareto efficient and non-dictatorial. Three candidates also allow an anonymous version. Both rules distinguish a default candidate and use strict rankings.
