@@ -1,0 +1,17 @@
+chair m = 3
+n = 2 profiles = 36 one-hidden tests = 60 gain instances reversed = 2 degree = 1
+n = 3 profiles = 216 one-hidden tests = 540 gain instances reversed = 8 degree = 2
+n = 4 profiles = 1296 one-hidden tests = 2340 gain instances reversed = 14 degree = 3
+n = 5 profiles = 7776 one-hidden tests = 7140 gain instances reversed = 20 degree = 4
+n = 6 profiles = 46656 one-hidden tests = 17640 gain instances reversed = 26 degree = 5
+chair m = 4
+n = 2 profiles = 576 one-hidden tests = 1104 gain instances reversed = 252 degree = 1
+n = 3 profiles = 13824 one-hidden tests = 39744 gain instances reversed = 4560 degree = 2
+n = 4 profiles = 331776 one-hidden tests = 649152 gain instances reversed = 30876 degree = 3
+majority m = 3
+n = 2 profiles = 36 one-hidden tests = 30 gain instances reversed = 1 degree = 1
+n = 3 profiles = 216 one-hidden tests = 180 gain instances reversed = 2 degree = 2
+n = 4 profiles = 1296 one-hidden tests = 630 gain instances reversed = 4 degree = 3
+n = 5 profiles = 7776 one-hidden tests = 1680 gain instances reversed = 6 degree = 4
+n = 6 profiles = 46656 one-hidden tests = 3780 gain instances reversed = 8 degree = 5
+All finite checks passed.

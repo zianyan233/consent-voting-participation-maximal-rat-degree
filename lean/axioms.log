@@ -1,0 +1,7 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'Consent.chairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consent.gainVeto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consent.participation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consent.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consent.exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Consent.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+{
+  "title": "Participation and maximal RAT-degree in single-winner voting",
+  "status": "preprint",
+  "date": "2026-12-28",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean checks the chair incentive bound, veto implication, entry with an existing electorate, isolation of a ballot, conditional reversal of a gain and the threshold arithmetic. Python exhausts profiles for both rules with three candidates and two to six voters and for the chair rule with four candidates and two to four voters. It checks participation and tests deviations with one hidden ballot up to symmetry. Profile assembly, exact degree, anonymous rule and maximality for onto non-dictatorial rules rely on paper proofs.",
+  "problemSources": [
+    {
+      "label": "Eden Hartman, Erel Segal-Halevi and Biaoshuai Tao, ACM EC 2025, extended version arXiv 2502.18805v3, Open Question 7.1 on page 22",
+      "url": "https://arxiv.org/pdf/2502.18805v3"
+    }
+  ]
+}

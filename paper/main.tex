@@ -1,0 +1,238 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RAT}{d_{\mathrm{RAT}}}
+\newcommand{\yes}{\succeq}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Participation and maximal RAT-degree\\[3pt] in single-winner voting\par}
+\medskip
+{\large Yuanhongde Wang\par}
+\smallskip
+{\small Independent preprint}
+\end{center}
+\begin{abstract}
+A voter who can veto a compromise may obtain a better outcome. But one unknown
+voter can make that compromise the only alternative to a worse default.
+We use this observation to answer Open Question 7.1 of Hartman, Segal-Halevi
+and Tao. For any number of candidates at least three, a Pareto-efficient,
+non-dictatorial rule satisfies participation and has RAT-degree exactly
+\(n-1\) for every electorate size \(n\ge2\). With three candidates the rule
+can also be anonymous. The default is a distinguished candidate, not an
+additional outcome.
+\end{abstract}
+
+\section{The question and the answer}
+Fix a finite set \(C\) of \(m\ge3\) candidates. Voters submit unrestricted
+strict rankings. A rule chooses one candidate, without randomization.
+Write \(\succ_i\) for voter \(i\)'s true order and \(\yes_i\) for its weak
+extension. A dictator is a fixed voter whose top always wins. A rule is
+onto if every candidate can win. Participation means that joining with
+one's true ranking gives a weakly preferred outcome to staying out, holding
+all other ballots fixed. We specify rules for all finite electorates.
+
+Following \cite[Definitions 3.1, 3.2 and 3.4]{H}, fix a voter \(i\), a true
+ranking, a single false report, and the ballots of a set \(K\) of other
+voters. A completion specifies all remaining ballots. Write \(x\) and \(y\)
+for the winners under truth and the lie at the \emph{same} completion.
+The lie is profitable if \(y\succ_i x\) somewhere, and safe if
+\(y\yes_i x\) everywhere. The RAT-degree \(\RAT\) is the minimum \(|K|\)
+over choices making a lie both safe and profitable, or \(n\) if none exist.
+
+Hartman, Segal-Halevi and Tao \cite[Open Question 7.1, p.~22 of v3]{H}
+ask whether a non-dictatorial rule satisfying participation can achieve
+\(\RAT>\lceil n/2\rceil+1\). They discuss a high-degree selection of a
+dictator that can cause a no-show paradox. We instead give each voter a
+veto relative to a common default.
+\begin{theorem}\label{main}
+For every \(m\ge3\) there is a participating rule that, for every \(n\ge2\),
+is Pareto efficient, onto and non-dictatorial and has \(\RAT=n-1\).
+For \(m=3\) this can be achieved anonymously.
+\end{theorem}
+This exceeds the proposed threshold precisely for \(n\ge6\). Among onto,
+non-dictatorial rules no higher degree is possible (Section~4). Onto avoids
+the trivial constant-rule interpretation; our examples even elect any
+unanimous top.
+
+\newpage
+\section{Consent and a chair}
+Fix \(d\in C\) as default. For a ballot \(r\) let
+\(A(r)=\{z\in C:z\yes_r d\}\).
+For a nonempty electorate \(N\) and ballot profile \(P\), set
+\[
+  S(P)=\bigcap_{j\in N} A(P_j).
+\]
+This menu always contains \(d\). Both rules below return \(d\) on the
+empty electorate and always choose from the menu otherwise. They also
+choose \(x\) whenever the menu is exactly \(\{x,d\}\) with \(x\ne d\).
+
+\begin{lemma}[One hidden ballot]\label{risk}
+For any rule with these menu properties, suppose that at every strict gain
+the false ballot excludes the truthful winner from its acceptance set.
+Then no safe profitable lie exists when even one other ballot is unknown.
+\end{lemma}
+\begin{proof}
+Start at a profitable completion. The truthful winner \(x\) differs from
+\(d\), which cannot be excluded. Thus \(x\succ_i d\). Every other ballot
+accepts \(x\). Change just one unknown ballot to put \(x\) first, \(d\)
+second and everything else below. The truthful menu is now \(\{x,d\}\)
+and the false menu is \(\{d\}\). The outcomes are \(x\) and \(d\),
+respectively, giving a strict loss without changing the known reports or
+the lie.
+\end{proof}
+
+\paragraph{Rule.} Fix an order of voter identities independently of ballots
+and restrict it to those present. The first present voter, called the
+chair, chooses her highest-ranked member of \(S(P)\) according to her ballot.
+This satisfies both menu properties. If all prefer some \(z\) to the
+winner, \(z\) is also in the menu and the chair would have chosen better.
+Thus the rule is Pareto efficient, hence unanimous and onto. For any
+proposed dictator, let her top be different from \(d\) and let another
+voter put \(d\) first. Only \(d\) survives.
+
+\paragraph{Participation.} Entry into an empty electorate gives the entrant
+her top. Otherwise let \(x\) be the previous winner. If the entrant rejects
+\(x\), the new outcome is at least as good for her as \(d\), strictly
+better than \(x\). If she accepts \(x\), it survives. The old chair,
+if retained, still chooses \(x\) from the smaller menu. If the entrant
+becomes chair she can do at least as well as \(x\). These exhaust the
+possibilities because the priority order is fixed.
+
+\paragraph{Degree.} The chair cannot gain: anything strictly better than
+her truthful choice that survives the other ballots would already be
+acceptable and available under truth. For any other voter, suppose a lie
+improves \(x\) to \(y\). Since \(y\succ_i x\yes_i d\), candidate \(y\)
+was in the truthful menu too. The unchanged chair prefers \(x\) to \(y\),
+so the lie must exclude \(x\). Lemma~\ref{risk} gives \(\RAT\ge n-1\),
+even when the hidden voter is the chair.
+
+For the reverse bound choose distinct \(a,b\ne d\). All voters except
+one non-chair rank \(a,b,d\) in that order at the top. The exception ranks
+\(b,a,d\) and can switch to \(b,d,a\) to change \(a\) to \(b\).
+All unlisted candidates come last. Knowing all other reports makes this
+gain safe.
+
+\newpage
+\section{An anonymous rule for three candidates}
+Let \(C=\{a,b,d\}\). If no non-default candidate survives, elect \(d\);
+if exactly one survives, elect it. When both survive, use simple majority
+between \(a\) and \(b\), with ties going to \(a\). This rule uses no voter
+identities. It treats candidates asymmetrically, as does the chair rule.
+
+\paragraph{Efficiency and participation.}
+When just one non-default candidate survives, everyone prefers it to \(d\).
+Any unanimous improvement on a menu member must itself belong to the menu.
+When both survive, majority respects agreement between them. This proves
+Pareto efficiency for nonempty electorates. Onto and non-dictatorship
+follow as before.
+
+Again, a voter entering alone obtains her top, and an entrant who rejects
+the old winner strictly benefits. Suppose that she accepts it. A menu
+containing at most one non-default candidate then gives the same outcome.
+If both survived before entry, either only the old winner survives among
+them or both remain. In the latter case a change in majority outcome must
+favor the entrant's preferred candidate: a vote for the old winner cannot
+turn its victory into a loss under the fixed tie convention.
+
+\paragraph{Exposure of a gain.}
+Suppose a lie improves \(x\) to \(y\). Then \(y\succ_i x\yes_i d\), and
+every other voter accepts \(y\). Hence \(y\ne d\) was available under
+truth, so \(x\ne d\) as well. Thus both non-default candidates were
+available. If the lie retains \(x\), both must still be available for
+\(y\) to win. But the true ballot already supports \(y\) against \(x\).
+No replacement vote can improve its majority margin. This contradiction
+establishes the exclusion hypothesis of Lemma~\ref{risk}.
+
+The full-information example of Section~2 works with any one voter as
+the exception: \(a\) wins initially, including by tie-break for \(n=2\),
+and the veto leaves \(b\) as the only non-default survivor. This proves
+the anonymous assertion and completes Theorem~\ref{main}.
+
+\paragraph{Why lower ranks matter.}
+In that example the exception never changes her top. The distinction
+between \(b\succ a\succ d\) and \(b\succ d\succ a\) is precisely what
+lets her withdraw consent. Neither construction is tops-only.
+
+Yoshimura \cite[Theorem 1]{Y} bounds the degree by \(\lceil n/2\rceil\)
+for anonymous, unanimous, winner-monotone tops-only rules on the domain
+of preferences with a unique top. His Example~1
+requires a common \emph{top} to depart from a default and has degree one.
+Here consent concerns a comparison with the default, not agreement on
+a top. His modular example (Section~3.2) has high degree but does not
+give participation: on labels \(0,1,2\), start with one top \(1\) and
+all others \(0\), with at least four voters. Adding a voter with
+\(1\succ0\succ2\) moves the nonunanimous sum modulo three from \(1\)
+to \(2\), a strict loss. These comparisons concern the stated rules;
+no priority claim is intended.
+
+\newpage
+\section{Why the degree is maximal}
+For completeness we give the needed Gibbard--Satterthwaite argument
+\cite{G,S}. Degree \(n\) means strategy-proofness: with full information
+any strict gain would be safe. Assume an onto deterministic rule with this
+property at a fixed electorate size.
+
+\paragraph{From winners to pairs.}
+If \(x\) wins, it keeps winning when no voter moves any candidate from
+below \(x\) to above it. Indeed change one ballot at a time. A switch to
+\(y\ne x\) would require the old ballot to prefer \(x\) to \(y\) and
+the new one to prefer \(y\) to \(x\), by strategy-proofness in both
+directions. Onto now implies unanimity by moving a possible winner to the
+top everywhere. A unanimously dominated \(x\) cannot win: put its
+dominator first and \(x\) second everywhere.
+
+Define the social comparison of two candidates by lifting them to the top
+two positions everywhere, preserving each voter's order between them.
+One must win, and the choice depends only on those comparisons by the
+preservation property. The original winner beats every rival this way.
+The social comparisons are transitive: on any triple, lift all three
+above the rest preserving internal orders. Its winner beats the other
+two, ruling out a three-cycle.
+
+\paragraph{Winning coalitions.}
+If exactly the voters in \(U\) prefer \(x\) to \(y\) and society agrees,
+call \(U\) winning for \((x,y)\). It then wins for \((x,z)\) and
+\((z,y)\) for any third \(z\): give outsiders \(y\succ z\succ x\)
+and insiders respectively \(x\succ y\succ z\) or \(z\succ x\succ y\).
+Use transitivity and the unanimous comparison. Repeating these endpoint
+changes reaches every ordered pair (even the reverse via
+\((x,z),(y,z),(y,x)\)).
+
+Winning sets are closed under intersection. For two such sets \(U,V\), give
+voters the orders \(xyz,zxy,yzx,zyx\), best first, in the four cases: both, only
+\(U\), only \(V\), or neither, respectively. Society ranks \(x\) above
+\(y\) above \(z\), and precisely the intersection ranks \(x\) above
+\(z\). Since the empty set loses, some voter belongs to all winning sets.
+Every social comparison follows that voter, who is therefore a dictator.
+This proves the bound under the stated range assumption.
+
+\paragraph{Scope and disclosure.}
+AI assisted the research, writing and checks. This independent preprint
+has not been peer reviewed. The accompanying Lean 4 file proves the
+chair's incentive bound, the veto implication, participation for a
+nonempty old electorate, ballot isolation, conditional exposure and the
+integer cutoff. It assumes given maximizers and bounded ranks for
+isolation. Profile assembly, the degree arguments, anonymous variant and
+maximality rely on the proofs above. Python checks both rules for \(m=3,\ 2\le n\le6\), and the chair rule for \(m=4,\ 2\le n\le4\), not the general theorem.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{G} A. Gibbard. Manipulation of voting schemes: A general result.
+\emph{Econometrica}, 1973, 587--601.
+\bibitem{H} E. Hartman, E. Segal-Halevi and B. Tao. It's not all black and
+white: Degree of truthfulness for risk-avoiding agents. \emph{ACM EC},
+2025, 996--1016. Extended version: arXiv:2502.18805v3.
+\bibitem{S} M. A. Satterthwaite. Strategy-proofness and Arrow's conditions:
+Existence and correspondence theorems for voting procedures and social
+welfare functions. \emph{Journal of Economic Theory} 10 (1975), 187--217.
+\bibitem{Y} T. Yoshimura. Safe manipulation of tops-only voting rules.
+arXiv:2611.18282v1, 2026.
+\end{thebibliography}}
+\end{document}
